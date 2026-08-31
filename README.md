@@ -35,7 +35,7 @@ flowchart LR
   T --> O[OpenTelemetry, Logging and Trace]
 ```
 
-The detailed design, state machine, and trust boundaries are in [docs/architecture.md](docs/architecture.md). The security review is in [docs/threat-model.md](docs/threat-model.md).
+The submission-ready visual is in [docs/architecture-diagram.md](docs/architecture-diagram.md), with standalone Mermaid source in [docs/equalizeed-architecture.mmd](docs/equalizeed-architecture.mmd). The detailed design, state machine, and trust boundaries are in [docs/architecture.md](docs/architecture.md). The security review is in [docs/threat-model.md](docs/threat-model.md).
 
 ## Run locally
 
@@ -132,6 +132,7 @@ services/orchestrator/app/     ADK registry, API gateway, domain and rules engin
 services/orchestrator/tests/   deterministic allocation safety tests
 infra/terraform/               reproducible Google Cloud foundation
 docs/                          architecture, threat model and submission kit
+DEVPOST_DESCRIPTION.md         submission-ready features, stack, data and learnings
 firestore.rules                deny-by-default tenant access policy
 ```
 

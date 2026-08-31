@@ -1,0 +1,43 @@
+flowchart LR
+  subgraph CLIENTS[Institution and judge interfaces]
+    STAFF[Authorized institution staff]
+    FEEDS[Inventory and need feeds]
+    UI[Editable web workspace]
+    LOCAL[(Browser-local synthetic test data)]
+    UI --> LOCAL
+  end
+
+  subgraph GCP[Isolated Google Cloud project]
+    DASH[Public dashboard on Cloud Run]
+    PS[Pub/Sub case events]
+    API[Private FastAPI orchestrator on Cloud Run]
+    IAM[Dedicated IAM identities and OIDC]
+    PRE[Google ADK pre-approval specialists]
+    POST[Approved repair and logistics agents]
+    AUDIT[Impact Auditor]
+    MA[Model Armor inspect and block]
+    GEMINI[Gemini 3.5 Flash on Vertex AI global]
+    RULES[Deterministic allocation engine]
+    APPROVAL{Authorized human approval}
+    FS[(Firestore cases and idempotency)]
+    STORAGE[(Cloud Storage evidence boundary)]
+    OBS[OpenTelemetry, Cloud Logging, Cloud Trace]
+    DLQ[Pub/Sub dead-letter topic]
+  end
+
+  STAFF --> UI --> DASH
+  FEEDS --> PS
+  PS -->|OIDC push and retry| API
+  PS -. failed delivery .-> DLQ
+  STAFF -->|authenticated commands| API
+  IAM --> API
+  API --> PRE --> MA --> GEMINI
+  GEMINI -->|facts and uncertainty| PRE
+  PRE --> RULES -->|proposal only| APPROVAL
+  APPROVAL -->|approved| POST -->|receipt and activation| AUDIT
+  API <--> FS
+  API --> STORAGE
+  API --> OBS
+  PRE --> OBS
+  POST --> OBS
+  AUDIT --> OBS
