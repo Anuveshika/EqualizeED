@@ -2,7 +2,7 @@
 
 **Every idle asset can teach again.** EqualizeED is a governed multi-agent fleet that discovers unused educational resources, interprets multimodal evidence, applies transparent allocation rules, coordinates approved transfers and repairs, and verifies impact.
 
-Competition category: **Fortified Enterprise Fleet** · Submission period: **August 3–31, 2026**
+Competition category: **Fortified Enterprise Fleet** 
 
 **Live editable demo:** <https://equalizeed-dashboard-520579651136.us-central1.run.app>
 
@@ -132,7 +132,6 @@ services/orchestrator/app/     ADK registry, API gateway, domain and rules engin
 services/orchestrator/tests/   deterministic allocation safety tests
 infra/terraform/               reproducible Google Cloud foundation
 docs/                          architecture, threat model and submission kit
-DEVPOST_DESCRIPTION.md         submission-ready features, stack, data and learnings
 firestore.rules                deny-by-default tenant access policy
 ```
 
