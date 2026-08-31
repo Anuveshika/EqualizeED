@@ -31,7 +31,7 @@ flowchart LR
   PS -. failed delivery .-> DLQ
   STAFF -->|authenticated commands| API
   IAM --> API
-  API --> PRE --> MA --> GEMINI
+  API --> MA --> PRE --> GEMINI
   GEMINI -->|facts and uncertainty| PRE
   PRE --> RULES -->|proposal only| APPROVAL
   APPROVAL -->|approved| POST -->|receipt and activation| AUDIT

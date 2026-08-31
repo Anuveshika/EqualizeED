@@ -40,9 +40,9 @@ flowchart LR
   STAFF -->|authenticated commands| API
   IAM --> API
 
-  API --> PRE
-  PRE --> MA
-  MA -->|safe typed evidence| GEMINI
+  API --> MA
+  MA -->|safe typed evidence| PRE
+  PRE --> GEMINI
   GEMINI -->|facts, missing evidence, explanation| PRE
   PRE -->|normalized facts only| RULES
   RULES -->|proposal; never entitlement| APPROVAL
