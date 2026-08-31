@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function institution() { return request.auth.token.institution_id; }
+    function roleIs(role) { return signedIn() && request.auth.token.role == role; }
+
+    match /institutions/{institutionId}/{document=**} {
+      allow read: if signedIn() && institution() == institutionId;
+      allow write: if roleIs('institution_admin') && institution() == institutionId;
+    }
+    match /cases/{caseId} {
+      allow read: if signedIn() && institution() in resource.data.participant_institution_ids;
+      allow create: if roleIs('planner');
+      allow update: if false; // state changes are service-account-only transactions
+      match /events/{eventId} {
+        allow read: if signedIn() && institution() in get(/databases/$(database)/documents/cases/$(caseId)).data.participant_institution_ids;
+        allow write: if false;
+      }
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

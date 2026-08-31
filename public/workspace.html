@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EqualizeED — Test Workspace</title>
+  <meta name="description" content="Create inventory and need records, then test EqualizeED's deterministic allocation workflow.">
+  <link rel="stylesheet" href="/workspace.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="EqualizeED test workspace">
+      <span class="brand-mark" aria-hidden="true">E</span>
+      <span><strong>EqualizeED</strong><small>Resource fleet workspace</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="mode-pill"><span></span> Local test mode</span>
+      <button class="button button-quiet" id="importButton" type="button">Import JSON</button>
+      <button class="button button-quiet" id="exportButton" type="button">Export JSON</button>
+      <input id="importFile" type="file" accept="application/json,.json" hidden>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Editable testing environment</p>
+        <h1>Enter real test records.<br><span>See every rule that decides a match.</span></h1>
+        <p class="hero-copy">Create surplus inventory and institutional needs, update either record, then run the transparent allocation engine. Nothing here selects recipients with an AI model.</p>
+        <div class="hero-actions">
+          <button class="button button-primary" data-open-form="resource" type="button">+ Add resource</button>
+          <button class="button button-secondary" data-open-form="need" type="button">+ Add need</button>
+          <a class="text-link" href="/index.html">View scripted showcase →</a>
+        </div>
+      </div>
+      <aside class="storage-note">
+        <span class="storage-icon" aria-hidden="true">⌂</span>
+        <div><strong>Stored in this browser only</strong><p>Records persist after refresh using local storage. Export a JSON backup before clearing browser data. This workspace does not write to Firestore.</p></div>
+      </aside>
+    </section>
+
+    <section class="metrics" aria-label="Workspace summary">
+      <article><span>Inventory batches</span><strong id="metricResources">0</strong><small id="metricUnits">0 units available</small></article>
+      <article><span>Open need records</span><strong id="metricNeeds">0</strong><small id="metricLearners">0 learners waiting</small></article>
+      <article><span>Proposed transfers</span><strong id="metricProposals">0</strong><small id="metricProposedUnits">0 units reserved</small></article>
+      <article><span>Estimated value moved</span><strong id="metricValue">₹0</strong><small>Based on entered replacement values</small></article>
+    </section>
+
+    <nav class="section-nav" aria-label="Workspace sections">
+      <a href="#inventory">Inventory <span id="navResourceCount">0</span></a>
+      <a href="#needs">Needs <span id="navNeedCount">0</span></a>
+      <a href="#proposals">Allocation proposals <span id="navProposalCount">0</span></a>
+    </nav>
+
+    <section class="workspace-section" id="inventory">
+      <div class="section-heading">
+        <div><p class="eyebrow">Supply</p><h2>Inventory records</h2><p>Resources an institution has made available for redistribution.</p></div>
+        <button class="button button-primary" data-open-form="resource" type="button">+ Add resource</button>
+      </div>
+      <div class="record-list" id="resourceList"></div>
+    </section>
+
+    <section class="workspace-section" id="needs">
+      <div class="section-heading">
+        <div><p class="eyebrow">Demand</p><h2>Need records</h2><p>Verified institutional requests—the unit of allocation is an institution, not an individual learner.</p></div>
+        <button class="button button-secondary" data-open-form="need" type="button">+ Add need</button>
+      </div>
+      <div class="record-list" id="needList"></div>
+    </section>
+
+    <section class="workspace-section proposals-section" id="proposals">
+      <div class="section-heading">
+        <div><p class="eyebrow">Deterministic output</p><h2>Allocation proposals</h2><p>Compatible records are scored with visible rules. Every transfer still requires human approval.</p></div>
+        <button class="button button-dark" id="runAllocation" type="button">Run allocation</button>
+      </div>
+      <div class="rules-strip" aria-label="Allocation rules">
+        <span>✓ Compatible type & tags</span><span>✓ Policy & distance limits</span><span>✓ Repair cost ≤ 35%</span><span>✓ Stable score ordering</span><span>✓ Human approval</span>
+      </div>
+      <div class="record-list" id="proposalList"></div>
+    </section>
+
+    <section class="data-actions" aria-label="Test data controls">
+      <div><strong>Need a clean test run?</strong><p>Reset restores the three sample resources and three sample needs.</p></div>
+      <button class="button button-danger-quiet" id="resetButton" type="button">Reset sample data</button>
+    </section>
+  </main>
+
+  <dialog id="resourceDialog" class="record-dialog">
+    <form id="resourceForm">
+      <div class="dialog-head"><div><p class="eyebrow">Inventory intake</p><h2 id="resourceDialogTitle">Add resource</h2></div><button class="icon-button" data-close-dialog="resourceDialog" type="button" aria-label="Close">×</button></div>
+      <input type="hidden" name="recordId">
+      <div class="form-grid">
+        <label class="span-2">Institution name<input name="institution" required maxlength="100" placeholder="e.g. Northview College"></label>
+        <label>Resource type<select name="type" required><option value="laptop">Laptop</option><option value="book">Book</option><option value="lab-kit">Laboratory kit</option><option value="calculator">Calculator</option><option value="projector">Projector</option><option value="assistive-device">Assistive device</option><option value="other">Other</option></select></label>
+        <label>Quantity available<input name="quantity" required type="number" min="1" max="100000" value="1"></label>
+        <label class="span-2">Resource name<input name="name" required maxlength="120" placeholder="e.g. Lenovo 100e laptops"></label>
+        <label class="span-2">Compatibility tags <span class="hint">comma-separated</span><input name="tags" maxlength="240" placeholder="wifi, usb-c, windows"></label>
+        <label>Condition<select name="condition" required><option value="excellent">Excellent</option><option value="good" selected>Good</option><option value="repairable">Repairable</option><option value="unsafe">Unsafe / reject</option></select></label>
+        <label>Available date<input name="availableDate" required type="date"></label>
+        <label>Replacement value per unit (₹)<input name="replacementValue" required type="number" min="1" step="0.01" value="10000"></label>
+        <label>Repair cost per unit (₹)<input name="repairCost" required type="number" min="0" step="0.01" value="0"></label>
+        <label>Distance to requesting network (km)<input name="distanceKm" required type="number" min="0" max="10000" step="0.1" value="5"></label>
+      </div>
+      <p class="form-error" id="resourceFormError" role="alert"></p>
+      <div class="dialog-actions"><button class="button button-quiet" data-close-dialog="resourceDialog" type="button">Cancel</button><button class="button button-primary" type="submit">Save resource</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="needDialog" class="record-dialog">
+    <form id="needForm">
+      <div class="dialog-head"><div><p class="eyebrow">Need intake</p><h2 id="needDialogTitle">Add need</h2></div><button class="icon-button" data-close-dialog="needDialog" type="button" aria-label="Close">×</button></div>
+      <input type="hidden" name="recordId">
+      <div class="form-grid">
+        <label class="span-2">Institution name<input name="institution" required maxlength="100" placeholder="e.g. Riverside Library"></label>
+        <label>Resource type<select name="type" required><option value="laptop">Laptop</option><option value="book">Book</option><option value="lab-kit">Laboratory kit</option><option value="calculator">Calculator</option><option value="projector">Projector</option><option value="assistive-device">Assistive device</option><option value="other">Other</option></select></label>
+        <label>Quantity requested<input name="quantity" required type="number" min="1" max="100000" value="1"></label>
+        <label class="span-2">Required compatibility tags <span class="hint">comma-separated</span><input name="tags" maxlength="240" placeholder="wifi, usb-c"></label>
+        <label>Urgency<select name="urgency" required><option value="1">1 — Low</option><option value="2">2</option><option value="3" selected>3 — Medium</option><option value="4">4</option><option value="5">5 — Critical</option></select></label>
+        <label>Verified learners affected<input name="verifiedLearners" required type="number" min="1" max="100000" value="1"></label>
+        <label class="span-2">Request date<input name="requestedAt" required type="date"></label>
+      </div>
+      <p class="form-error" id="needFormError" role="alert"></p>
+      <div class="dialog-actions"><button class="button button-quiet" data-close-dialog="needDialog" type="button">Cancel</button><button class="button button-secondary" type="submit">Save need</button></div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/workspace.js" type="module"></script>
+</body>
+</html>

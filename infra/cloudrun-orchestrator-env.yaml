@@ -1,0 +1,10 @@
+GOOGLE_CLOUD_PROJECT: equalizeed-aah-2026-a83126
+GOOGLE_CLOUD_LOCATION: global
+MODEL_ARMOR_LOCATION: us-central1
+GOOGLE_GENAI_USE_VERTEXAI: "true"
+GEMINI_MODEL: gemini-3.5-flash
+ENVIRONMENT: production
+STATE_BACKEND: firestore
+FIRESTORE_DATABASE: equalizeed
+MODEL_ARMOR_TEMPLATE: projects/equalizeed-aah-2026-a83126/locations/us-central1/templates/equalizeed
+OTEL_EXPORTER: gcp

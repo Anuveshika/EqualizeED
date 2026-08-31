@@ -1,0 +1,14 @@
+{
+  "idempotency_key": "demo-cycle-2026-08-24-001",
+  "assets": [{
+    "id": "NV-101", "institution_id": "northview", "resource_type": "laptop", "quantity": 25,
+    "compatible_tags": ["wifi", "usb-c"], "condition": "good",
+    "replacement_value_minor": 75000000, "repair_cost_minor": 1250000,
+    "distance_km": 4.8, "available_from": "2026-08-24T09:00:00+00:00"
+  }],
+  "needs": [{
+    "id": "RL-018", "institution_id": "riverside", "resource_type": "laptop", "quantity": 18,
+    "required_tags": ["wifi"], "urgency": 4, "verified_waiting_learners": 18,
+    "requested_at": "2026-08-23T10:00:00+00:00"
+  }]
+}
